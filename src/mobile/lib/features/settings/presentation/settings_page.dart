@@ -128,7 +128,8 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  static const String _buyMeACoffeeUrl = 'https://buymeacoffee.com/srishanth23';
+  static const String _buyMeACoffeeUrl =
+      'upi://pay?pa=srishanth232007%40okicici&pn=Srishanth&cu=INR&tn=Support%20TrackX%20Development';
 
   Future<void> _openBuyMeACoffee() async {
     final launched = await _backgroundManager.openUrl(_buyMeACoffeeUrl);

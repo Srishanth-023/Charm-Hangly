@@ -78,7 +78,8 @@ void main() {
     expect(
       log.any((call) =>
           call.method == 'openUrl' &&
-          (call.arguments as Map?)?['url'] == 'https://buymeacoffee.com/srishanth23'),
+          (call.arguments as Map?)?['url'] ==
+              'upi://pay?pa=srishanth232007%40okicici&pn=Srishanth&cu=INR&tn=Support%20TrackX%20Development'),
       isTrue,
     );
   });
