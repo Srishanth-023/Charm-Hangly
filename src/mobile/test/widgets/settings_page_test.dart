@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/models/settings.dart';
 import 'package:mobile/core/persistence/settings_storage.dart';
@@ -25,6 +26,7 @@ void main() {
     expect(find.text('APPEARANCE & ROPE'), findsOneWidget);
     expect(find.text('PHYSICS & INTERACTION'), findsOneWidget);
     expect(find.text('ANDROID BACKGROUND & OVERLAY'), findsOneWidget);
+    expect(find.text('SUPPORT'), findsOneWidget);
 
     // Verify sliders
     expect(find.text('Charm Size'), findsOneWidget);
@@ -36,7 +38,48 @@ void main() {
     expect(find.text('Device Motion (Sensors)'), findsOneWidget);
     expect(find.text('Always-On Overlay Mode'), findsOneWidget);
 
+    // Verify Support option
+    expect(find.text('Buy me a Coffee'), findsOneWidget);
+
     // Verify Reset button
     expect(find.text('Reset to Defaults'), findsOneWidget);
+  });
+
+  testWidgets('Tapping Buy me a Coffee opens the creator URL', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    const channel = MethodChannel('hangly/overlay');
+    final List<MethodCall> log = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
+      log.add(methodCall);
+      if (methodCall.method == 'openUrl') return true;
+      return null;
+    });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      home: SettingsPage(
+        initialSettings: HanglySettings.defaults,
+        storage: SettingsStorage(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Buy me a Coffee'));
+    await tester.tap(find.text('Buy me a Coffee'));
+    await tester.pumpAndSettle();
+
+    expect(
+      log.any((call) =>
+          call.method == 'openUrl' &&
+          (call.arguments as Map?)?['url'] == 'https://buymeacoffee.com/srishanth23'),
+      isTrue,
+    );
   });
 }

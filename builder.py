@@ -445,29 +445,41 @@ def get_mobile_version() -> str:
 
 
 def archive_historical_release(selected_target: str, desktop_version: str = None, mobile_version: str = None):
-    """Archives the generated build/github-release to a persistent releases/ folder."""
+    """Archives generated release artifacts separately into releases/desktop/ and releases/mobile/."""
     import datetime
-    
+
     github_release_dir = BUILD_DIR / "github-release"
     if not github_release_dir.is_dir():
         return
-        
+
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    if selected_target == "all" and desktop_version and mobile_version:
-        folder_name = f"desktop-v{desktop_version}_mobile-v{mobile_version}_{timestamp}"
-    elif selected_target == "windows" and desktop_version:
-        folder_name = f"windows-v{desktop_version}_{timestamp}"
-    elif selected_target in ["x64", "arm64"] and desktop_version:
-        folder_name = f"{selected_target}-v{desktop_version}_{timestamp}"
-    elif selected_target == "mobile" and mobile_version:
-        folder_name = f"mobile-v{mobile_version}_{timestamp}"
-    else:
-        folder_name = f"build_{timestamp}"
-        
-    archive_dir = REPO_ROOT / "releases" / folder_name
-    
-    print(f"\n[builder] Archiving current release to a permanent folder: {archive_dir}")
-    shutil.copytree(github_release_dir, archive_dir)
+    desktop_files = []
+    mobile_files = []
+
+    for item in github_release_dir.iterdir():
+        if not item.is_file():
+            continue
+        if item.suffix.lower() in (".apk", ".aab") or item.name.startswith("CharmHangly-Mobile"):
+            mobile_files.append(item)
+        else:
+            desktop_files.append(item)
+
+    if selected_target in ["all", "windows", "x64", "arm64"] and desktop_files:
+        prefix = "desktop" if selected_target == "all" else selected_target
+        ver = desktop_version or "unknown"
+        desktop_archive_dir = REPO_ROOT / "releases" / "desktop" / f"{prefix}-v{ver}_{timestamp}"
+        desktop_archive_dir.mkdir(parents=True, exist_ok=True)
+        for f in desktop_files:
+            shutil.copy2(f, desktop_archive_dir / f.name)
+        print(f"\n[builder] Archived desktop release to: {desktop_archive_dir}")
+
+    if selected_target in ["all", "mobile"] and mobile_files:
+        ver = mobile_version or "unknown"
+        mobile_archive_dir = REPO_ROOT / "releases" / "mobile" / f"mobile-v{ver}_{timestamp}"
+        mobile_archive_dir.mkdir(parents=True, exist_ok=True)
+        for f in mobile_files:
+            shutil.copy2(f, mobile_archive_dir / f.name)
+        print(f"\n[builder] Archived mobile release to: {mobile_archive_dir}")
 
 
 def check_mobile_prerequisites() -> Path:

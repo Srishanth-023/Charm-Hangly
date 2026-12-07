@@ -128,6 +128,25 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
+  static const String _buyMeACoffeeUrl = 'https://buymeacoffee.com/srishanth23';
+
+  Future<void> _openBuyMeACoffee() async {
+    final launched = await _backgroundManager.openUrl(_buyMeACoffeeUrl);
+    if (!launched && mounted) {
+      await Clipboard.setData(const ClipboardData(text: _buyMeACoffeeUrl));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Could not open browser. Link copied to clipboard!',
+            style: TextStyle(color: HanglyTheme.textPrimary),
+          ),
+          backgroundColor: HanglyTheme.surfaceElevated,
+        ),
+      );
+    }
+  }
+
   void _resetDefaults() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -268,6 +287,21 @@ class _SettingsPageState extends State<SettingsPage> {
                   );
                 }
               },
+            ),
+          ]),
+
+          const SizedBox(height: 16),
+          _buildSectionHeader('Support'),
+          _buildCard([
+            ListTile(
+              leading: Icon(Icons.coffee_rounded, color: HanglyTheme.primary),
+              title: Text('Buy me a Coffee', style: TextStyle(color: HanglyTheme.textPrimary)),
+              subtitle: Text(
+                'Support Hangly development',
+                style: TextStyle(color: HanglyTheme.textSecondary, fontSize: 12),
+              ),
+              trailing: Icon(Icons.open_in_new, color: HanglyTheme.textSecondary, size: 18),
+              onTap: _openBuyMeACoffee,
             ),
           ]),
 

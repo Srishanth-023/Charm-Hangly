@@ -51,4 +51,8 @@ class BackgroundServiceManager {
   Future<bool> isRunning() async {
     return _channel.isOverlayRunning();
   }
+
+  Future<bool> openUrl(String url) async {
+    return _channel.openUrl(url);
+  }
 }

@@ -24,6 +24,8 @@ void main() {
           return true;
         case 'isOverlayRunning':
           return false;
+        case 'openUrl':
+          return true;
         default:
           return null;
       }
@@ -82,6 +84,16 @@ void main() {
       expect(result, isFalse);
       expect(log, hasLength(1));
       expect(log.first.method, 'isOverlayRunning');
+    });
+
+    test('openUrl passes url to native', () async {
+      final hanglyChannel = HanglyChannel();
+      final result = await hanglyChannel.openUrl('https://buymeacoffee.com/srishanth23');
+
+      expect(result, isTrue);
+      expect(log, hasLength(1));
+      expect(log.first.method, 'openUrl');
+      expect(log.first.arguments, {'url': 'https://buymeacoffee.com/srishanth23'});
     });
   });
 }

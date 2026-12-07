@@ -77,4 +77,16 @@ class HanglyChannel {
       return false;
     }
   }
+
+  Future<bool> openUrl(String url) async {
+    try {
+      final bool? launched = await _channel.invokeMethod<bool>(
+        'openUrl',
+        {'url': url},
+      );
+      return launched ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
 }
