@@ -37,6 +37,7 @@ void main() {
     expect(find.text('Haptic Feedback'), findsOneWidget);
     expect(find.text('Device Motion (Sensors)'), findsOneWidget);
     expect(find.text('Always-On Overlay Mode'), findsOneWidget);
+    expect(find.text('Exclude from Screenshots'), findsOneWidget);
 
     // Verify Support option
     expect(find.text('Buy me a Coffee'), findsOneWidget);

@@ -1152,6 +1152,19 @@
                                     <ToggleSwitch x:Name="LoginToggle" Grid.Column="1" Toggled="OnLoginToggled" Margin="0" />
                                 </Grid>
 
+                                <!-- Exclude from Screenshots Toggle -->
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="Exclude from Screenshots" Style="{StaticResource BodyTextBlockStyle}" FontWeight="Medium" />
+                                        <TextBlock Text="Hide the charm overlay from screenshots and screen recordings" Style="{StaticResource CaptionTextBlockStyle}" Opacity="0.65" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="ScreenshotToggle" Grid.Column="1" Toggled="OnScreenshotToggled" Margin="0" />
+                                </Grid>
+
                                 <Border BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" />
 
                                 <!-- Restore Defaults Action -->

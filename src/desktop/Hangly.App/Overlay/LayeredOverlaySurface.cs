@@ -66,6 +66,7 @@ internal sealed class LayeredOverlaySurface : IDisposable
     private int pixelWidth;
     private int pixelHeight;
     private double pixelScale;
+    private bool? appliedExcludeFromCapture;
 
     public LayeredOverlaySurface(CanvasDevice device) => this.device = device;
 
@@ -106,6 +107,26 @@ internal sealed class LayeredOverlaySurface : IDisposable
             throw new InvalidOperationException(
                 $"CreateWindowEx failed: {Marshal.GetLastWin32Error()}");
         }
+    }
+
+    /// <summary>
+    /// Excludes or includes the overlay window in screenshots and screen captures.
+    /// </summary>
+    public void SetExcludeFromCapture(bool exclude)
+    {
+        if (handle == IntPtr.Zero || appliedExcludeFromCapture == exclude)
+        {
+            return;
+        }
+
+        uint affinity = exclude ? NativeMethods.WdaExcludeFromCapture : NativeMethods.WdaNone;
+        if (!NativeMethods.SetWindowDisplayAffinity(handle, affinity))
+        {
+            Services.Diagnostics.Log($"SetWindowDisplayAffinity({affinity}) failed: {Marshal.GetLastWin32Error()}");
+            return;
+        }
+
+        appliedExcludeFromCapture = exclude;
     }
 
     /// <summary>

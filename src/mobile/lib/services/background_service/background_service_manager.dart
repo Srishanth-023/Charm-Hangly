@@ -24,6 +24,7 @@ class BackgroundServiceManager {
     double charmRadius = 26.0,
     bool hapticsEnabled = true,
     bool deviceMotionEnabled = true,
+    bool excludeFromScreenshots = true,
   }) async {
     final hasPerm = await hasOverlayPermission();
     if (!hasPerm) {
@@ -37,6 +38,7 @@ class BackgroundServiceManager {
       charmRadius: charmRadius,
       hapticsEnabled: hapticsEnabled,
       deviceMotionEnabled: deviceMotionEnabled,
+      excludeFromScreenshots: excludeFromScreenshots,
     );
   }
 

@@ -70,6 +70,9 @@ internal static partial class NativeMethods
     /// <summary>ULW_ALPHA: blend per pixel rather than by colour key.</summary>
     internal const uint UlwAlpha = 0x00000002;
 
+    internal const uint WdaNone = 0x00000000;
+    internal const uint WdaExcludeFromCapture = 0x00000011;
+
     internal const int BiRgb = 0;
     internal const uint DibRgbColors = 0;
 
@@ -177,6 +180,10 @@ internal static partial class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool SetForegroundWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetWindowDisplayAffinity(IntPtr hWnd, uint dwAffinity);
 
     [DllImport("user32.dll", EntryPoint = "PostMessageW", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

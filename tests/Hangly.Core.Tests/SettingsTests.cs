@@ -66,6 +66,23 @@ public class SettingsCodingTests
         // A new field in a future release must not discard every existing preference.
         Assert.Equal(1.45, settings.Overlay.CharmSize);
         Assert.True(settings.Overlay.IsEnabled);
+        Assert.True(settings.Overlay.ExcludeFromScreenshots);
+    }
+
+    [Fact(DisplayName = "ExcludeFromScreenshots roundtrips through JSON and equality")]
+    public void ExcludeFromScreenshotsRoundtrips()
+    {
+        var original = new AppSettings
+        {
+            Overlay = new OverlaySettings { ExcludeFromScreenshots = false },
+        };
+
+        AppSettings decoded = AppSettings.FromJson(original.ToJson(), out bool recovered);
+
+        Assert.False(recovered);
+        Assert.False(decoded.Overlay.ExcludeFromScreenshots);
+        Assert.Equal(original, decoded);
+        Assert.NotEqual(new AppSettings(), decoded);
     }
 
     [Fact(DisplayName = "Keys from a newer build are ignored, not fatal")]

@@ -245,6 +245,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
       charmRadius: radius,
       hapticsEnabled: _settings.hapticsEnabled,
       deviceMotionEnabled: _settings.deviceMotionEnabled,
+      excludeFromScreenshots: _settings.excludeFromScreenshots,
     );
 
     // If precomputation wasn't ready, resolve in background and refresh overlay
@@ -263,6 +264,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
               charmRadius: radius,
               hapticsEnabled: _settings.hapticsEnabled,
               deviceMotionEnabled: _settings.deviceMotionEnabled,
+              excludeFromScreenshots: _settings.excludeFromScreenshots,
             );
           }
         }

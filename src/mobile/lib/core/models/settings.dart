@@ -9,6 +9,7 @@ class HanglySettings {
   final bool hapticsEnabled;
   final bool deviceMotionEnabled;
   final bool backgroundOverlayEnabled;
+  final bool excludeFromScreenshots;
   final double physicsStrength;
   final List<String> favourites;
   final List<Charm> customCharms;
@@ -21,6 +22,7 @@ class HanglySettings {
     this.hapticsEnabled = true,
     this.deviceMotionEnabled = true,
     this.backgroundOverlayEnabled = true,
+    this.excludeFromScreenshots = true,
     this.physicsStrength = 1.0,
     this.favourites = const ['nazar', 'daruma', 'iron_man', 'messi'],
     this.customCharms = const [],
@@ -36,6 +38,7 @@ class HanglySettings {
     bool? hapticsEnabled,
     bool? deviceMotionEnabled,
     bool? backgroundOverlayEnabled,
+    bool? excludeFromScreenshots,
     double? physicsStrength,
     List<String>? favourites,
     List<Charm>? customCharms,
@@ -49,6 +52,8 @@ class HanglySettings {
       deviceMotionEnabled: deviceMotionEnabled ?? this.deviceMotionEnabled,
       backgroundOverlayEnabled:
           backgroundOverlayEnabled ?? this.backgroundOverlayEnabled,
+      excludeFromScreenshots:
+          excludeFromScreenshots ?? this.excludeFromScreenshots,
       physicsStrength:
           (physicsStrength ?? this.physicsStrength).clamp(0.5, 2.0),
       favourites: favourites ?? this.favourites,
@@ -64,6 +69,7 @@ class HanglySettings {
         'hapticsEnabled': hapticsEnabled,
         'deviceMotionEnabled': deviceMotionEnabled,
         'backgroundOverlayEnabled': backgroundOverlayEnabled,
+        'excludeFromScreenshots': excludeFromScreenshots,
         'physicsStrength': physicsStrength,
         'favourites': favourites,
         'customCharms': customCharms.map((c) => c.toJson()).toList(),
@@ -96,6 +102,8 @@ class HanglySettings {
       deviceMotionEnabled: json['deviceMotionEnabled'] as bool? ?? true,
       backgroundOverlayEnabled:
           json['backgroundOverlayEnabled'] as bool? ?? true,
+      excludeFromScreenshots:
+          json['excludeFromScreenshots'] as bool? ?? true,
       physicsStrength: (json['physicsStrength'] as num?)?.toDouble() ?? 1.0,
       favourites: (json['favourites'] as List<dynamic>?)
               ?.map((e) => e.toString())

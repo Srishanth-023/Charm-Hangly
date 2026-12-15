@@ -77,6 +77,7 @@ class MainActivity : FlutterActivity() {
                     val charmRadius = (call.argument<Double>("charmRadius") ?: 25.0).toFloat()
                     val hapticsEnabled = call.argument<Boolean>("hapticsEnabled") ?: true
                     val deviceMotionEnabled = call.argument<Boolean>("deviceMotionEnabled") ?: true
+                    val excludeFromScreenshots = call.argument<Boolean>("excludeFromScreenshots") ?: true
 
                     val serviceIntent = Intent(this, HanglyOverlayService::class.java).apply {
                         action = HanglyOverlayService.ACTION_SHOW_OVERLAY
@@ -86,6 +87,7 @@ class MainActivity : FlutterActivity() {
                         putExtra("charmRadius", charmRadius)
                         putExtra("hapticsEnabled", hapticsEnabled)
                         putExtra("deviceMotionEnabled", deviceMotionEnabled)
+                        putExtra("excludeFromScreenshots", excludeFromScreenshots)
                     }
 
                     try {

@@ -65,6 +65,7 @@ void main() {
         'charmRadius': 26.0,
         'hapticsEnabled': true,
         'deviceMotionEnabled': true,
+        'excludeFromScreenshots': true,
       });
     });
 

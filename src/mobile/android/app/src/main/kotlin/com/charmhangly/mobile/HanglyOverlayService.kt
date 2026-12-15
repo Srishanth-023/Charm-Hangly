@@ -79,6 +79,9 @@ class HanglyOverlayService : Service() {
     var deviceMotionEnabled: Boolean = true
         private set
 
+    var excludeFromScreenshots: Boolean = true
+        private set
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -134,6 +137,9 @@ class HanglyOverlayService : Service() {
                 if (intent?.hasExtra("deviceMotionEnabled") == true) {
                     deviceMotionEnabled = intent.getBooleanExtra("deviceMotionEnabled", true)
                 }
+                if (intent?.hasExtra("excludeFromScreenshots") == true) {
+                    excludeFromScreenshots = intent.getBooleanExtra("excludeFromScreenshots", true)
+                }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !android.provider.Settings.canDrawOverlays(this)) {
                     android.util.Log.w("HanglyOverlay", "Missing Settings.canDrawOverlays permission!")
@@ -164,6 +170,7 @@ class HanglyOverlayService : Service() {
                     displayView?.wake()
                 }
                 applyDeviceMotionPreference()
+                applyScreenshotExclusionPreference()
                 return START_STICKY
             }
         }
@@ -301,6 +308,23 @@ class HanglyOverlayService : Service() {
         }
     }
 
+    private fun applyScreenshotExclusionPreference() {
+        val updateFlags: (WindowManager.LayoutParams, View?) -> Unit = { params, view ->
+            if (excludeFromScreenshots) {
+                params.flags = params.flags or WindowManager.LayoutParams.FLAG_SECURE
+            } else {
+                params.flags = params.flags and WindowManager.LayoutParams.FLAG_SECURE.inv()
+            }
+            if (view != null) {
+                try {
+                    windowManager?.updateViewLayout(view, params)
+                } catch (_: Exception) {}
+            }
+        }
+        displayParams?.let { updateFlags(it, displayView) }
+        charmTouchParams?.let { updateFlags(it, charmTouchView) }
+    }
+
     private fun showOverlayWindow(
         charmBytes: ByteArray?,
         ropeColor: String,
@@ -333,7 +357,8 @@ class HanglyOverlayService : Service() {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                (if (excludeFromScreenshots) WindowManager.LayoutParams.FLAG_SECURE else 0),
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
@@ -363,7 +388,8 @@ class HanglyOverlayService : Service() {
                 WindowManager.LayoutParams.TYPE_PHONE,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                (if (excludeFromScreenshots) WindowManager.LayoutParams.FLAG_SECURE else 0),
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START

@@ -200,6 +200,7 @@ public sealed class OverlayWindow : IDisposable
         try
         {
             surface.Create();
+            surface.SetExcludeFromCapture(settings.ExcludeFromScreenshots);
 
             // The drop target is registered on this thread because OLE drag and drop is
             // apartment-bound: it has to be the thread that owns the window and pumps it.
@@ -404,6 +405,7 @@ public sealed class OverlayWindow : IDisposable
     private void ApplyOnLoop(OverlaySettings updated)
     {
         settings = updated;
+        surface.SetExcludeFromCapture(updated.ExcludeFromScreenshots);
         rope.SetStyle(updated.RopeStyle);
 
         // Reposition fits the rope to the new canvas and to both sliders together, so

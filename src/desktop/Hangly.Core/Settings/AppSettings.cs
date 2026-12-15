@@ -20,6 +20,9 @@ public sealed record OverlaySettings
 {
     public bool IsEnabled { get; init; } = true;
 
+    /// <summary>When true, hides the overlay window from screenshots and screen capture.</summary>
+    public bool ExcludeFromScreenshots { get; init; } = true;
+
     /// <summary>How visible the charm is, 0.2 to 1.</summary>
     public double Opacity { get; init; } = 1.0;
 
@@ -108,6 +111,7 @@ public sealed record OverlaySettings
     public bool Equals(OverlaySettings? other) =>
         other is not null
         && IsEnabled == other.IsEnabled
+        && ExcludeFromScreenshots == other.ExcludeFromScreenshots
         && Opacity.Equals(other.Opacity)
         && CharmGlow.Equals(other.CharmGlow)
         && CharmSize.Equals(other.CharmSize)
@@ -125,6 +129,7 @@ public sealed record OverlaySettings
     {
         var hash = default(HashCode);
         hash.Add(IsEnabled);
+        hash.Add(ExcludeFromScreenshots);
         hash.Add(Opacity);
         hash.Add(CharmGlow);
         hash.Add(CharmSize);

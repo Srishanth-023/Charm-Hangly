@@ -707,6 +707,7 @@ public sealed partial class CustomizeWindow : Window
 
             ShowToggle.IsOn = overlay.IsEnabled;
             LoginToggle.IsOn = store.Settings.LaunchAtLogin;
+            ScreenshotToggle.IsOn = overlay.ExcludeFromScreenshots;
 
             RebuildSlots();
             ShowResults();
@@ -1488,6 +1489,14 @@ public sealed partial class CustomizeWindow : Window
         // what the system actually ended up saying.
         launchAtLogin.SetEnabled(LoginToggle.IsOn);
         store.Update(settings => settings with { LaunchAtLogin = launchAtLogin.IsEnabled });
+    }
+
+    private void OnScreenshotToggled(object sender, RoutedEventArgs args)
+    {
+        if (!isLoading)
+        {
+            store.UpdateOverlay(overlay => overlay with { ExcludeFromScreenshots = ScreenshotToggle.IsOn });
+        }
     }
 
     private void OnReset(object sender, RoutedEventArgs args)

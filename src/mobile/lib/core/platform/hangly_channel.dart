@@ -29,6 +29,7 @@ class HanglyChannel {
     double charmRadius = 26.0,
     bool hapticsEnabled = true,
     bool deviceMotionEnabled = true,
+    bool excludeFromScreenshots = true,
   }) async {
     try {
       final bool? started = await _channel.invokeMethod<bool>(
@@ -40,6 +41,7 @@ class HanglyChannel {
           'charmRadius': charmRadius,
           'hapticsEnabled': hapticsEnabled,
           'deviceMotionEnabled': deviceMotionEnabled,
+          'excludeFromScreenshots': excludeFromScreenshots,
         },
       );
       return started ?? false;

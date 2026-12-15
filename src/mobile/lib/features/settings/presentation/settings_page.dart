@@ -120,11 +120,41 @@ class _SettingsPageState extends State<SettingsPage> {
         charmRadius: _settings.charmSize * 26.0,
         hapticsEnabled: _settings.hapticsEnabled,
         deviceMotionEnabled: _settings.deviceMotionEnabled,
+        excludeFromScreenshots: _settings.excludeFromScreenshots,
       );
       _save(_settings.copyWith(backgroundOverlayEnabled: true));
     } else {
       await _backgroundManager.disableOverlay();
       _save(_settings.copyWith(backgroundOverlayEnabled: false));
+    }
+  }
+
+  Future<void> _handleExcludeScreenshotsToggle(bool exclude) async {
+    final updated = _settings.copyWith(excludeFromScreenshots: exclude);
+    _save(updated);
+
+    if (updated.backgroundOverlayEnabled) {
+      final hasPerm = await _backgroundManager.hasOverlayPermission();
+      if (!hasPerm) return;
+
+      final charm = _resolveCurrentCharm();
+      final charmBytes = await CharmRasterizer.rasterizeCharmAsset(
+        charm.assetPath,
+        isCustom: charm.isCustom,
+      );
+      final ropeColorHex = updated.ropeStyle == RopeStyle.goldChain
+          ? '#FFD700'
+          : '#${charm.primaryColor.value.toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
+
+      await _backgroundManager.enableOverlay(
+        charmBytes: charmBytes,
+        ropeColor: ropeColorHex,
+        ropeLength: updated.ropeLength * 140.0,
+        charmRadius: updated.charmSize * 26.0,
+        hapticsEnabled: updated.hapticsEnabled,
+        deviceMotionEnabled: updated.deviceMotionEnabled,
+        excludeFromScreenshots: exclude,
+      );
     }
   }
 
@@ -270,6 +300,16 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               value: _settings.backgroundOverlayEnabled,
               onChanged: _handleOverlayToggle,
+            ),
+            Divider(color: HanglyTheme.border, height: 1),
+            SwitchListTile(
+              title: Text('Exclude from Screenshots', style: TextStyle(color: HanglyTheme.textPrimary)),
+              subtitle: Text(
+                'Hide floating charm in screenshots and screen recordings',
+                style: TextStyle(color: HanglyTheme.textSecondary, fontSize: 12),
+              ),
+              value: _settings.excludeFromScreenshots,
+              onChanged: _handleExcludeScreenshotsToggle,
             ),
             Divider(color: HanglyTheme.border, height: 1),
             ListTile(
