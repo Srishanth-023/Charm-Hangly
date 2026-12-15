@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:confetti/confetti.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -49,8 +47,6 @@ class _HanglyScenePageState extends State<HanglyScenePage>
 
   HanglySettings _settings = HanglySettings.defaults;
   Charm _currentCharm = CharmCatalog.defaultCharm;
-
-  int _pillTapCount = 0;
 
   Duration _lastTick = Duration.zero;
   Vec2 _lastPointerPos = Vec2.zero;
@@ -232,7 +228,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
 
     final ropeColorHex = _settings.ropeStyle == RopeStyle.goldChain
         ? '#FFD700'
-        : '#${_currentCharm.primaryColor.value.toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
+        : '#${_currentCharm.primaryColor.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
 
     final ropeLen = (_settings.ropeLength * 135.0).clamp(50.0, 320.0);
     final radius = (_settings.charmSize * 25.0).clamp(12.0, 60.0);
@@ -290,7 +286,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Android will now open the "Display over other apps" list.\n',
+              'Charm Hangly uses "Display over other apps" solely to float your charm above other apps. No screen content is read or collected.\n',
               style: TextStyle(color: HanglyTheme.textSecondary, height: 1.4),
             ),
             Text(
@@ -546,7 +542,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
                   onPointerUp: _onPointerUp,
                   child: ValueListenableBuilder<int>(
                     valueListenable: _physicsTick,
-                    builder: (context, _, __) {
+                    builder: (context, _, _) {
                       final charmNode = _simulation.points.isNotEmpty
                           ? _simulation.points.last
                           : null;
@@ -742,9 +738,6 @@ class _HanglyScenePageState extends State<HanglyScenePage>
                 child: Center(
                   child: GestureDetector(
                     onTap: () {
-                      setState(() {
-                        _pillTapCount++;
-                      });
                       _simulation.push(1.0);
                       _haptics.lightImpact();
                       _wakeTicker();
@@ -756,7 +749,7 @@ class _HanglyScenePageState extends State<HanglyScenePage>
                         Text(
                           'Tap for magic',
                           style: TextStyle(
-                            color: HanglyTheme.textSecondary.withOpacity(0.6),
+                            color: HanglyTheme.textSecondary.withValues(alpha: 0.6),
                             fontSize: 10,
                             letterSpacing: 1.5,
                             fontWeight: FontWeight.bold,

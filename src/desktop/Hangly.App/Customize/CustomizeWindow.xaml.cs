@@ -1173,6 +1173,7 @@ public sealed partial class CustomizeWindow : Window
         WebsiteLink.NavigateUri = new Uri(AppInfo.WebsiteUrl);
         GitHubLink.NavigateUri = new Uri(AppInfo.GitHubUrl);
         InstagramLink.NavigateUri = new Uri(AppInfo.InstagramUrl);
+        BuyCoffeeLink.NavigateUri = new Uri(AppInfo.CoffeeUrl);
         ShowMilestones();
     }
 
@@ -1303,6 +1304,9 @@ public sealed partial class CustomizeWindow : Window
 
     private void OnInstagramClicked(object sender, RoutedEventArgs args) =>
         analytics.Track(Events.FollowInstagramClicked);
+
+    private void OnBuyCoffeeClicked(object sender, RoutedEventArgs args) =>
+        analytics.Track(Events.CoffeeSheetOpened("about"));
 
     private void OnCharmClicked(object sender, ItemClickEventArgs args)
     {

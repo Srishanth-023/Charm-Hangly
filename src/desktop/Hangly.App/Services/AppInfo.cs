@@ -66,7 +66,7 @@ public static class AppInfo
     /// <summary>The creator's UPI address, as the macOS build carries it.</summary>
     public static string UpiId => "8870786087@yescred";
 
-    public static string CoffeeUrl => "https://www.sharancreatedthis.in/coffee";
+    public static string CoffeeUrl => "https://buymeacoffee.com/srishanth23";
 
     /// <summary>Where "Suggest a charm" writes to.</summary>
     public static string SuggestMailUrl =>

@@ -54,6 +54,10 @@ class BackgroundServiceManager {
     return _channel.isOverlayRunning();
   }
 
+  Future<void> requestNotificationPermission() async {
+    await _channel.requestNotificationPermission();
+  }
+
   Future<bool> openUrl(String url) async {
     return _channel.openUrl(url);
   }

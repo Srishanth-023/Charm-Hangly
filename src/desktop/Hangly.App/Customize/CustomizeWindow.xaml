@@ -1403,6 +1403,7 @@
                                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Support the Creator" FontSize="15" />
                                 <TextBlock Opacity="0.8" Style="{StaticResource BodyTextBlockStyle}" Text="Thank you for using Hangly! If you enjoy having charms dancing on your desktop, consider supporting its development." TextWrapping="Wrap" />
                                 <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <HyperlinkButton x:Name="BuyCoffeeLink" Click="OnBuyCoffeeClicked" Content="☕ Buy me a Coffee" />
                                     <HyperlinkButton x:Name="InstagramLink" Click="OnInstagramClicked" Content="📸 Instagram" />
                                     <HyperlinkButton x:Name="SuggestLink" Click="OnSuggestClicked" Content="💡 Suggest a Charm" />
                                 </StackPanel>

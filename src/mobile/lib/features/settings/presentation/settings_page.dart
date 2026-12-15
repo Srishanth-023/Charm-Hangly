@@ -77,7 +77,7 @@ class _SettingsPageState extends State<SettingsPage> {
               style: TextStyle(color: HanglyTheme.textPrimary),
             ),
             content: Text(
-              'Android will open "Display over other apps":\n\n1. Scroll down to "Hangly" (under letter H)\n2. Tap "Hangly" and turn ON "Allow"\n3. Return here and your charm will float over all apps!',
+              'Charm Hangly uses the "Display over other apps" permission solely to render your chosen charm floating above other apps. No screen content is read or collected.\n\n1. Scroll down to "Charm Hangly" (under C)\n2. Tap "Charm Hangly" and turn ON "Allow"\n3. Return here and your charm will float over all apps!',
               style: TextStyle(color: HanglyTheme.textSecondary, height: 1.4),
             ),
             actions: [
@@ -104,6 +104,8 @@ class _SettingsPageState extends State<SettingsPage> {
         return;
       }
 
+      await _backgroundManager.requestNotificationPermission();
+
       final charm = _resolveCurrentCharm();
       final charmBytes = await CharmRasterizer.rasterizeCharmAsset(
         charm.assetPath,
@@ -111,7 +113,7 @@ class _SettingsPageState extends State<SettingsPage> {
       );
       final ropeColorHex = _settings.ropeStyle == RopeStyle.goldChain
           ? '#FFD700'
-          : '#${charm.primaryColor.value.toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
+          : '#${charm.primaryColor.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
 
       await _backgroundManager.enableOverlay(
         charmBytes: charmBytes,
@@ -144,7 +146,7 @@ class _SettingsPageState extends State<SettingsPage> {
       );
       final ropeColorHex = updated.ropeStyle == RopeStyle.goldChain
           ? '#FFD700'
-          : '#${charm.primaryColor.value.toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
+          : '#${charm.primaryColor.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
 
       await _backgroundManager.enableOverlay(
         charmBytes: charmBytes,
@@ -158,8 +160,38 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
+  static const String _appVersion = '1.5.0';
   static const String _buyMeACoffeeUrl =
       'upi://pay?pa=srishanth232007%40okicici&pn=Srishanth&cu=INR&tn=Support%20TrackX%20Development';
+
+  void _showPrivacyPolicy() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: HanglyTheme.surface,
+        title: Text(
+          'Privacy Policy',
+          style: TextStyle(color: HanglyTheme.textPrimary),
+        ),
+        content: SingleChildScrollView(
+          child: Text(
+            'Charm Hangly respects your privacy.\n\n'
+            '• Zero Data Collection: Charm Hangly does not collect, store, or transmit personal data, analytics, or usage telemetry.\n\n'
+            '• Local Storage Only: Your charm preferences, favourites, and imported custom charms are stored exclusively on your device.\n\n'
+            '• Display Over Other Apps: Used solely to render your floating charm overlay when Always-On Overlay Mode is enabled. Screen contents are never read or captured.\n\n'
+            '• Motion Sensors: Accelerometer readings are processed locally in real time to animate rope sway and are never recorded or shared.',
+            style: TextStyle(color: HanglyTheme.textSecondary, height: 1.45),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Close', style: TextStyle(color: HanglyTheme.primary)),
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _openBuyMeACoffee() async {
     final launched = await _backgroundManager.openUrl(_buyMeACoffeeUrl);
@@ -317,10 +349,11 @@ class _SettingsPageState extends State<SettingsPage> {
               title: Text('Kill Hangly Overlay', style: TextStyle(color: Colors.redAccent)),
               subtitle: Text('Completely stops the background service', style: TextStyle(color: HanglyTheme.textSecondary, fontSize: 12)),
               onTap: () async {
+                final messenger = ScaffoldMessenger.of(context);
                 await _backgroundManager.killOverlay();
                 _save(_settings.copyWith(backgroundOverlayEnabled: false));
                 if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  messenger.showSnackBar(
                     SnackBar(
                       content: Text('Hangly overlay background service killed.', style: TextStyle(color: HanglyTheme.textPrimary)),
                       backgroundColor: HanglyTheme.surfaceElevated,
@@ -332,7 +365,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ]),
 
           const SizedBox(height: 16),
-          _buildSectionHeader('Support'),
+          _buildSectionHeader('Support & About'),
           _buildCard([
             ListTile(
               leading: Icon(Icons.coffee_rounded, color: HanglyTheme.primary),
@@ -343,6 +376,26 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               trailing: Icon(Icons.open_in_new, color: HanglyTheme.textSecondary, size: 18),
               onTap: _openBuyMeACoffee,
+            ),
+            Divider(color: HanglyTheme.border, height: 1),
+            ListTile(
+              leading: Icon(Icons.privacy_tip_outlined, color: HanglyTheme.secondary),
+              title: Text('Privacy Policy', style: TextStyle(color: HanglyTheme.textPrimary)),
+              subtitle: Text(
+                'Local-only storage, zero data collection',
+                style: TextStyle(color: HanglyTheme.textSecondary, fontSize: 12),
+              ),
+              trailing: Icon(Icons.chevron_right, color: HanglyTheme.textSecondary, size: 20),
+              onTap: _showPrivacyPolicy,
+            ),
+            Divider(color: HanglyTheme.border, height: 1),
+            ListTile(
+              leading: Icon(Icons.info_outline, color: HanglyTheme.textSecondary),
+              title: Text('Version', style: TextStyle(color: HanglyTheme.textPrimary)),
+              trailing: Text(
+                'v$_appVersion',
+                style: TextStyle(color: HanglyTheme.textSecondary, fontWeight: FontWeight.w600),
+              ),
             ),
           ]),
 

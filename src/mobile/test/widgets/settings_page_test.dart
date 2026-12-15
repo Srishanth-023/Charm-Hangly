@@ -26,7 +26,7 @@ void main() {
     expect(find.text('APPEARANCE & ROPE'), findsOneWidget);
     expect(find.text('PHYSICS & INTERACTION'), findsOneWidget);
     expect(find.text('ANDROID BACKGROUND & OVERLAY'), findsOneWidget);
-    expect(find.text('SUPPORT'), findsOneWidget);
+    expect(find.text('SUPPORT & ABOUT'), findsOneWidget);
 
     // Verify sliders
     expect(find.text('Charm Size'), findsOneWidget);
@@ -39,8 +39,10 @@ void main() {
     expect(find.text('Always-On Overlay Mode'), findsOneWidget);
     expect(find.text('Exclude from Screenshots'), findsOneWidget);
 
-    // Verify Support option
+    // Verify Support & About options
     expect(find.text('Buy me a Coffee'), findsOneWidget);
+    expect(find.text('Privacy Policy'), findsOneWidget);
+    expect(find.text('Version'), findsOneWidget);
 
     // Verify Reset button
     expect(find.text('Reset to Defaults'), findsOneWidget);

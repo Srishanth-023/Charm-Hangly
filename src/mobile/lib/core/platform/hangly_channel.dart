@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:flutter/services.dart';
 
 class HanglyChannel {
@@ -77,6 +76,14 @@ class HanglyChannel {
       return running ?? false;
     } catch (_) {
       return false;
+    }
+  }
+
+  Future<void> requestNotificationPermission() async {
+    try {
+      await _channel.invokeMethod('requestNotificationPermission');
+    } catch (_) {
+      // Platform error handling
     }
   }
 
